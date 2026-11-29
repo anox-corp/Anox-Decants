@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Perfume Decants</title>
+    <style>
+        :root {
+            --primary: #000;
+            --border: #e0e0e0;
+            --bg: #f9f9f9;
+            --text: #333;
+            --light-text: #777;
+            --messenger: #0084FF;
+            --whatsapp: #25D366;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); }
+
+        /* Header */
+        header { background: #fff; padding: 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+        header h1 { font-size: 1.2rem; letter-spacing: 2px; text-transform: uppercase; }
+        .cart-icon-btn { background: none; border: none; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; gap: 5px; font-weight: bold; }
+        #cart-count { background: var(--primary); color: white; border-radius: 50%; padding: 2px 8px; font-size: 0.8rem; }
+
+        /* Product Grid */
+        .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 30px; }
+        .product-card { background: #fff; padding: 20px; border-radius: 8px; border: 1px solid var(--border); text-align: center; display: flex; flex-direction: column; }
+        .product-card img { width: 120px; height: 150px; object-fit: contain; margin: 0 auto 15px; }
+        .product-card h3 { font-size: 1rem; margin-bottom: 5px; }
+        .product-card .brand { font-size: 0.85rem; color: var(--light-text); margin-bottom: 15px; }
+        .product-card .price { font-weight: bold; font-size: 1.1rem; margin-bottom: 15px; margin-top: auto; }
+        .btn-add { background: var(--primary); color: #fff; border: none; padding: 12px 20px; border-radius: 6px; cursor: pointer; width: 100%; transition: opacity 0.2s; font-weight: 600; }
+        .btn-add:hover { opacity: 0.8; }
+
+        /* --- SIDEBAR CART --- */
+        .cart-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); opacity: 0; visibility: hidden; transition: 0.3s; z-index: 100; }
+        .cart-overlay.active { opacity: 1; visibility: visible; }
+        
+        .cart-sidebar { position: fixed; top: 0; right: -450px; width: 100%; max-width: 420px; height: 100%; background: #fff; z-index: 101; transition: 0.3s ease-in-out; display: flex; flex-direction: column; box-shadow: -5px 0 15px rgba(0,0,0,0.1); }
+        .cart-sidebar.active { right: 0; }
+
+        .cart-header { display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid var(--border); }
+        .cart-header h2 { font-size: 1.2rem; font-weight: 600; }
+        .btn-close { background: none; border: 2px solid var(--border); border-radius: 50%; width: 35px; height: 35px; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--light-text); }
+
+        .cart-body { padding: 20px; overflow-y: auto; flex-grow: 1; }
+        .order-item { display: flex; gap: 15px; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+        .order-item img { width: 50px; height: 60px; object-fit: contain; }
+        .order-info { flex-grow: 1; }
+        .order-info h4 { font-size: 0.95rem; margin-bottom: 3px; }
+        .order-info .brand { font-size: 0.8rem; color: var(--light-text); margin-bottom: 10px; }
+        .size-select { width: 100%; padding: 8px; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 8px; font-size: 0.9rem; outline: none; }
+        .remove-btn { font-size: 0.8rem; color: var(--light-text); text-decoration: underline; cursor: pointer; background: none; border: none; padding: 0; }
+        
+        .qty-price-row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+        .qty-controls { display: flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+        .qty-controls button { background: #fff; border: none; padding: 5px 12px; cursor: pointer; font-size: 1rem; }
+        .qty-controls span { padding: 5px 10px; font-size: 0.9rem; border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
+        .item-price { font-weight: bold; font-size: 1rem; }
+
+        .cart-footer { padding: 20px; border-top: 1px solid var(--border); background: #fff; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 0.9rem; margin-bottom: 5px; font-weight: 500; }
+        .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.9rem; outline: none; }
+        .form-group textarea { resize: vertical; height: 60px; }
+        
+        .delivery-options { display: flex; gap: 10px; margin-bottom: 15px; }
+        .delivery-options label { border: 1px solid var(--border); padding: 10px; border-radius: 6px; flex: 1; text-align: center; cursor: pointer; font-size: 0.9rem; }
+        .delivery-options input[type="radio"] { display: none; }
+        .delivery-options input[type="radio"]:checked + span { font-weight: bold; }
+
+        .btn-submit { width: 100%; padding: 15px; border: none; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-bottom: 10px; display: flex; justify-content: center; align-items: center; gap: 8px; }
+        .btn-messenger { background: var(--messenger); color: white; }
+        .btn-whatsapp { background: var(--whatsapp); color: white; }
+        .btn-copy { background: #fff; border: 1px solid var(--border); color: var(--text); }
+        .empty-cart { text-align: center; color: var(--light-text); padding: 40px 0; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Decant Store</h1>
+        <button class="cart-icon-btn" onclick="toggleCart()">
+            🛒 Cart <span id="cart-count">0</span>
+        </button>
+    </header>
+
+    <div class="container" id="product-grid">
+        <!-- Products are generated by JavaScript -->
+    </div>
+
+    <!-- Sidebar Cart -->
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your order (<span id="cart-header-count">0</span>)</h2>
+            <button class="btn-close" onclick="toggleCart()">×</button>
+        </div>
+        
+        <div class="cart-body" id="cart-items-container">
+            <!-- Cart items go here -->
+        </div>
+
+        <div class="cart-footer">
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" id="cust-name" required>
+            </div>
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="cust-phone" placeholder="01XXXXXXXXX" required>
+            </div>
+            <div class="form-group">
+                <label>Address</label>
+                <textarea id="cust-address" placeholder="House, road, area, city" required></textarea>
+            </div>
+            <div class="form-group">
+                <label>Email <span style="font-weight:normal; color:#777;">(optional)</span></label>
+                <input type="email" id="cust-email">
+            </div>
+            <div class="form-group">
+                <label>Delivery Area</label>
+                <div class="delivery-options">
+                    <label><input type="radio" name="delivery" value="Inside Sylhet" checked><span>Inside Sylhet</span></label>
+                    <label><input type="radio" name="delivery" value="Outside Sylhet"><span>Outside Sylhet</span></label>
+                </div>
+            </div>
+
+            <button class="btn-submit btn-messenger" onclick="submitOrder('messenger')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.14.26.35.27.57l.05 1.78c.02.57.6.94 1.12.71l1.99-.88c.2-.09.42-.1.63-.03 1.15.32 2.37.49 3.65.49 5.64 0 10-4.13 10-9.7S17.64 2 12 2zm1.24 13.2l-2.5-2.66-4.87 2.66 5.36-5.69 2.56 2.66 4.81-2.66-5.36 5.69z"/></svg>
+                Order on Messenger
+            </button>
+            <button class="btn-submit btn-whatsapp" onclick="submitOrder('whatsapp')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.47 14.38c-.26-.13-1.55-.76-1.79-.85-.24-.09-.41-.13-.59.13-.17.26-.68.85-.83 1.02-.15.17-.3.2-.56.07-.26-.13-1.1-.41-2.09-1.29-.77-.69-1.29-1.54-1.44-1.8-.15-.26-.02-.4.11-.53.12-.12.26-.3.39-.45.13-.15.17-.26.26-.43.09-.17.04-.33-.02-.46-.07-.13-.59-1.42-.81-1.94-.21-.51-.43-.44-.59-.45h-.5c-.17 0-.46.07-.7.33-.24.26-.91.89-.91 2.17 0 1.28.93 2.52 1.06 2.69.13.17 1.84 2.81 4.46 3.94.62.27 1.11.43 1.49.55.63.2 1.2.17 1.65.1.51-.08 1.55-.63 1.77-1.25.22-.61.22-1.14.15-1.25-.07-.11-.24-.17-.5-.3zM12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.52 0-3.01-.41-4.3-1.18l-.31-.18-3.19.84.85-3.11-.19-.32c-.85-1.35-1.3-2.9-1.3-4.5 0-4.52 3.68-8.2 8.2-8.2s8.2 3.68 8.2 8.2-3.68 8.2-8.2 8.2z"/></svg>
+                Order on WhatsApp
+            </button>
+            <button class="btn-submit btn-copy" onclick="submitOrder('copy')">
+                📋 Copy Full Order
+            </button>
+        </div>
+    </div>
+
+    <!-- Link your external files here -->
+    <script src="products.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
