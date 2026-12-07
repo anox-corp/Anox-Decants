@@ -9,34 +9,24 @@ const storeConfig = {
 
 const perfumes = [
     {
-        id: "armaf-club-blue",
-        name: "Armaf CLUB DE NUIT Iconic (Blue)",
-        brand: "Armaf",
-        image: "https://m.media-amazon.com/images/I/61k4N2T4w+L._AC_SL1500_.jpg", // Example image
+        id: "hawas-black",
+        name: "Hawas Black",
+        brand: "Lattafa",
+        image: "hawas-black-img.jpg", // No img/ folder
         sizes: [
-            { size: "10 ml", price: 675 },
+            { size: "3 ml", price: 325 } 
+            // Change to "5 ml" if it's 5ml
+        ]
+    },
+    {
+        id: "one-man-show",
+        name: "One Man Show",
+        brand: "Jacques Bogart",
+        image: "one-man-show-img.jpg", // No img/ folder
+        sizes: [
+            { size: "10 ml", price: 700 }, 
             { size: "5 ml", price: 400 },
-            { size: "2 ml", price: 200 }
-        ]
-    },
-    {
-        id: "dior-sauvage",
-        name: "Sauvage Eau de Parfum",
-        brand: "Dior",
-        image: "https://m.media-amazon.com/images/I/51vH4t2Yw2L._AC_SL1000_.jpg",
-        sizes: [
-            { size: "10 ml", price: 1200 },
-            { size: "5 ml", price: 700 }
-        ]
-    },
-    {
-        id: "chanel-no5",
-        name: "No. 5 Eau de Parfum",
-        brand: "Chanel",
-        image: "https://m.media-amazon.com/images/I/51g0K4Xz+OL._AC_SL1000_.jpg",
-        sizes: [
-            { size: "10 ml", price: 1500 },
-            { size: "5 ml", price: 850 }
+            { size: "3 ml", price: 250 }
         ]
     }
 ];
