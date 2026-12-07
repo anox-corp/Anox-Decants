@@ -11,7 +11,7 @@ const perfumes = [
     {
         id: "hawas-black",
         name: "Hawas Black",
-        brand: "Lattafa",
+        brand: "Rasasi",
         image: "hawas-black-img.jpg", // No img/ folder
         sizes: [
             { size: "3 ml", price: 325 } 
