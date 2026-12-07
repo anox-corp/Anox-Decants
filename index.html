@@ -3,147 +3,544 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Premium Perfume Decants</title>
+    <title>Decant Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary: #000;
-            --border: #e0e0e0;
-            --bg: #f9f9f9;
-            --text: #333;
-            --light-text: #777;
-            --messenger: #0084FF;
-            --whatsapp: #25D366;
+            --bg-color: #f9f9f9;
+            --text-color: #111;
+            --card-bg: #ffffff;
+            --accent: #000000;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-        body { background-color: var(--bg); color: var(--text); }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
 
-        /* Header */
-        header { background: #fff; padding: 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
-        header h1 { font-size: 1.2rem; letter-spacing: 2px; text-transform: uppercase; }
-        .cart-icon-btn { background: none; border: none; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; gap: 5px; font-weight: bold; }
-        #cart-count { background: var(--primary); color: white; border-radius: 50%; padding: 2px 8px; font-size: 0.8rem; }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: #fff;
+            border-bottom: 1px solid #eaeaea;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .cart-icon {
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: bold;
+        }
+
+        .cart-count {
+            background: #000;
+            color: #fff;
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 20px;
+        }
+
+        /* Search */
+        .search-container {
+            display: flex;
+            justify-content: center;
+            padding: 30px 20px;
+        }
+
+        .search-box {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            border-color: #000;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+        }
 
         /* Product Grid */
-        .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 30px; }
-        .product-card { background: #fff; padding: 20px; border-radius: 8px; border: 1px solid var(--border); text-align: center; display: flex; flex-direction: column; }
-        .product-card img { width: 120px; height: 150px; object-fit: contain; margin: 0 auto 15px; }
-        .product-card h3 { font-size: 1rem; margin-bottom: 5px; }
-        .product-card .brand { font-size: 0.85rem; color: var(--light-text); margin-bottom: 15px; }
-        .product-card .price { font-weight: bold; font-size: 1.1rem; margin-bottom: 15px; margin-top: auto; }
-        .btn-add { background: var(--primary); color: #fff; border: none; padding: 12px 20px; border-radius: 6px; cursor: pointer; width: 100%; transition: opacity 0.2s; font-weight: 600; }
-        .btn-add:hover { opacity: 0.8; }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 0 40px 60px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
 
-        /* --- SIDEBAR CART --- */
-        .cart-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); opacity: 0; visibility: hidden; transition: 0.3s; z-index: 100; }
-        .cart-overlay.active { opacity: 1; visibility: visible; }
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #eaeaea;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .image-container {
+            width: 100%;
+            height: 250px;
+            background: #f4f4f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .card-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .brand-name {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #777;
+            margin-bottom: 5px;
+        }
+
+        .product-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .variants {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .variant-btn {
+            padding: 8px;
+            border: 1px solid #ddd;
+            background: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            flex: 1;
+            text-align: center;
+        }
+
+        .variant-btn.selected {
+            background: #000;
+            color: #fff;
+            border-color: #000;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 15px;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: auto;
+        }
+
+        /* --- CART DRAWER STYLES --- */
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4); z-index: 1000;
+            opacity: 0; visibility: hidden; transition: opacity 0.3s;
+        }
+        .overlay.active { opacity: 1; visibility: visible; }
+
+        .cart-drawer {
+            position: fixed; top: 0; right: -450px; width: 100%; max-width: 450px; height: 100vh;
+            background: #fff; z-index: 1001; box-shadow: -5px 0 25px rgba(0,0,0,0.1);
+            transition: right 0.3s ease; display: flex; flex-direction: column;
+        }
+        .cart-drawer.active { right: 0; }
+
+        .cart-header {
+            padding: 20px; border-bottom: 1px solid #eee;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .cart-header h2 { font-size: 20px; font-weight: 600; }
+        .close-cart {
+            background: #f5f5f5; border: none; width: 36px; height: 36px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer;
+        }
+
+        .cart-body { flex: 1; overflow-y: auto; padding: 20px; }
+        .cart-item { display: flex; gap: 15px; padding-bottom: 20px; border-bottom: 1px solid #eee; margin-bottom: 20px; }
+        .cart-item-img {
+            width: 60px; height: 80px; background: #f5f5f5; border-radius: 6px;
+            display: flex; align-items: center; justify-content: center; font-size: 24px; color: #ccc;
+        }
+        .cart-item-details { flex: 1; }
+        .cart-item-title { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+        .cart-item-brand { font-size: 13px; color: #666; margin-bottom: 10px; }
         
-        .cart-sidebar { position: fixed; top: 0; right: -450px; width: 100%; max-width: 420px; height: 100%; background: #fff; z-index: 101; transition: 0.3s ease-in-out; display: flex; flex-direction: column; box-shadow: -5px 0 15px rgba(0,0,0,0.1); }
-        .cart-sidebar.active { right: 0; }
-
-        .cart-header { display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid var(--border); }
-        .cart-header h2 { font-size: 1.2rem; font-weight: 600; }
-        .btn-close { background: none; border: 2px solid var(--border); border-radius: 50%; width: 35px; height: 35px; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--light-text); }
-
-        .cart-body { padding: 20px; overflow-y: auto; flex-grow: 1; }
-        .order-item { display: flex; gap: 15px; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
-        .order-item img { width: 50px; height: 60px; object-fit: contain; }
-        .order-info { flex-grow: 1; }
-        .order-info h4 { font-size: 0.95rem; margin-bottom: 3px; }
-        .order-info .brand { font-size: 0.8rem; color: var(--light-text); margin-bottom: 10px; }
-        .size-select { width: 100%; padding: 8px; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 8px; font-size: 0.9rem; outline: none; }
-        .remove-btn { font-size: 0.8rem; color: var(--light-text); text-decoration: underline; cursor: pointer; background: none; border: none; padding: 0; }
+        .cart-item-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .qty-control { display: flex; align-items: center; border: 1px solid #ddd; border-radius: 6px; overflow: hidden; }
+        .qty-control button { background: #f9f9f9; border: none; width: 28px; height: 28px; cursor: pointer; }
+        .qty-control span { width: 30px; text-align: center; font-size: 14px; }
+        .cart-item-price { font-weight: 600; font-size: 15px; }
         
-        .qty-price-row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
-        .qty-controls { display: flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
-        .qty-controls button { background: #fff; border: none; padding: 5px 12px; cursor: pointer; font-size: 1rem; }
-        .qty-controls span { padding: 5px 10px; font-size: 0.9rem; border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
-        .item-price { font-weight: bold; font-size: 1rem; }
+        .cart-item-select { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; margin-bottom: 8px; }
+        .remove-item { font-size: 13px; color: #888; text-decoration: underline; cursor: pointer; background: none; border: none; }
 
-        .cart-footer { padding: 20px; border-top: 1px solid var(--border); background: #fff; }
+        /* Form */
+        .checkout-form h3 { font-size: 16px; margin-bottom: 15px; margin-top: 10px; }
         .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; font-size: 0.9rem; margin-bottom: 5px; font-weight: 500; }
-        .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.9rem; outline: none; }
-        .form-group textarea { resize: vertical; height: 60px; }
+        .form-group label { display: block; font-size: 13px; color: #444; margin-bottom: 5px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; outline: none; }
+        .form-group input:focus, .form-group textarea:focus { border-color: #000; }
         
-        .delivery-options { display: flex; gap: 10px; margin-bottom: 15px; }
-        .delivery-options label { border: 1px solid var(--border); padding: 10px; border-radius: 6px; flex: 1; text-align: center; cursor: pointer; font-size: 0.9rem; }
-        .delivery-options input[type="radio"] { display: none; }
-        .delivery-options input[type="radio"]:checked + span { font-weight: bold; }
+        .delivery-toggle { display: flex; gap: 0; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 6px; overflow: hidden; }
+        .delivery-toggle button { flex: 1; padding: 10px; background: #fff; border: none; cursor: pointer; font-size: 14px; color: #555; }
+        .delivery-toggle button.active { background: #f0f0f0; font-weight: 600; color: #111; }
 
-        .btn-submit { width: 100%; padding: 15px; border: none; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-bottom: 10px; display: flex; justify-content: center; align-items: center; gap: 8px; }
-        .btn-messenger { background: var(--messenger); color: white; }
-        .btn-whatsapp { background: var(--whatsapp); color: white; }
-        .btn-copy { background: #fff; border: 1px solid var(--border); color: var(--text); }
-        .empty-cart { text-align: center; color: var(--light-text); padding: 40px 0; }
+        .cart-footer { padding: 20px; border-top: 1px solid #eee; background: #fff; display: flex; flex-direction: column; gap: 10px; }
+        .checkout-btn { width: 100%; padding: 14px; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .whatsapp-btn { background: #25D366; color: #fff; }
+        .messenger-btn { background: #0078FF; color: #fff; }
+        .copy-order-btn { background: #fff; color: #111; border: 1px solid #ddd; }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>Decant Store</h1>
-        <button class="cart-icon-btn" onclick="toggleCart()">
-            🛒 Cart <span id="cart-count">0</span>
-        </button>
-    </header>
+    <nav>
+        <div class="logo">Decant Store</div>
+        <div class="cart-icon" id="cartIconBtn">
+            <i class="fas fa-shopping-bag"></i> Cart <span class="cart-count" id="cartCount">0</span>
+        </div>
+    </nav>
 
-    <div class="container" id="product-grid">
-        <!-- Products are generated by JavaScript -->
+    <div class="search-container">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search by perfume or brand...">
+        </div>
     </div>
 
-    <!-- Sidebar Cart -->
-    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
-    <div class="cart-sidebar" id="cart-sidebar">
+    <div class="product-grid" id="productGrid"></div>
+
+    <!-- Cart Drawer -->
+    <div class="overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
         <div class="cart-header">
-            <h2>Your order (<span id="cart-header-count">0</span>)</h2>
-            <button class="btn-close" onclick="toggleCart()">×</button>
-        </div>
-        
-        <div class="cart-body" id="cart-items-container">
-            <!-- Cart items go here -->
+            <h2>Your order (<span id="drawerItemCount">0</span>)</h2>
+            <button class="close-cart" id="closeCartBtn"><i class="fas fa-times"></i></button>
         </div>
 
-        <div class="cart-footer">
-            <div class="form-group">
-                <label>Name</label>
-                <input type="text" id="cust-name" required>
-            </div>
-            <div class="form-group">
-                <label>Phone Number</label>
-                <input type="tel" id="cust-phone" placeholder="01XXXXXXXXX" required>
-            </div>
-            <div class="form-group">
-                <label>Address</label>
-                <textarea id="cust-address" placeholder="House, road, area, city" required></textarea>
-            </div>
-            <div class="form-group">
-                <label>Email <span style="font-weight:normal; color:#777;">(optional)</span></label>
-                <input type="email" id="cust-email">
-            </div>
-            <div class="form-group">
-                <label>Delivery Area</label>
-                <div class="delivery-options">
-                    <label><input type="radio" name="delivery" value="Inside Sylhet" checked><span>Inside Sylhet</span></label>
-                    <label><input type="radio" name="delivery" value="Outside Sylhet"><span>Outside Sylhet</span></label>
+        <div class="cart-body" id="cartBody">
+            <div id="cartItemsList"></div>
+            
+            <div class="checkout-form" id="checkoutForm" style="display: none;">
+                <h3>Your details</h3>
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="custName" placeholder="Your full name">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="custPhone" placeholder="01XXXXXXXXX">
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <textarea id="custAddress" rows="2" placeholder="House, road, area, city"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Email (optional)</label>
+                    <input type="email" id="custEmail" placeholder="you@example.com">
+                </div>
+                <label style="font-size: 13px; color: #444; display: block; margin-bottom: 5px;">Delivery Area</label>
+                <div class="delivery-toggle">
+                    <button class="active" onclick="setDelivery('inside')">Inside Sylhet</button>
+                    <button onclick="setDelivery('outside')">Outside Sylhet</button>
                 </div>
             </div>
+        </div>
 
-            <button class="btn-submit btn-messenger" onclick="submitOrder('messenger')">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.14.26.35.27.57l.05 1.78c.02.57.6.94 1.12.71l1.99-.88c.2-.09.42-.1.63-.03 1.15.32 2.37.49 3.65.49 5.64 0 10-4.13 10-9.7S17.64 2 12 2zm1.24 13.2l-2.5-2.66-4.87 2.66 5.36-5.69 2.56 2.66 4.81-2.66-5.36 5.69z"/></svg>
-                Order on Messenger
-            </button>
-            <button class="btn-submit btn-whatsapp" onclick="submitOrder('whatsapp')">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.47 14.38c-.26-.13-1.55-.76-1.79-.85-.24-.09-.41-.13-.59.13-.17.26-.68.85-.83 1.02-.15.17-.3.2-.56.07-.26-.13-1.1-.41-2.09-1.29-.77-.69-1.29-1.54-1.44-1.8-.15-.26-.02-.4.11-.53.12-.12.26-.3.39-.45.13-.15.17-.26.26-.43.09-.17.04-.33-.02-.46-.07-.13-.59-1.42-.81-1.94-.21-.51-.43-.44-.59-.45h-.5c-.17 0-.46.07-.7.33-.24.26-.91.89-.91 2.17 0 1.28.93 2.52 1.06 2.69.13.17 1.84 2.81 4.46 3.94.62.27 1.11.43 1.49.55.63.2 1.2.17 1.65.1.51-.08 1.55-.63 1.77-1.25.22-.61.22-1.14.15-1.25-.07-.11-.24-.17-.5-.3zM12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.52 0-3.01-.41-4.3-1.18l-.31-.18-3.19.84.85-3.11-.19-.32c-.85-1.35-1.3-2.9-1.3-4.5 0-4.52 3.68-8.2 8.2-8.2s8.2 3.68 8.2 8.2-3.68 8.2-8.2 8.2z"/></svg>
-                Order on WhatsApp
-            </button>
-            <button class="btn-submit btn-copy" onclick="submitOrder('copy')">
-                📋 Copy Full Order
-            </button>
+        <div class="cart-footer" id="cartFooter" style="display: none;">
+            <button class="checkout-btn messenger-btn" onclick="orderViaMessenger()"><i class="fab fa-facebook-messenger"></i> Order on Messenger</button>
+            <button class="checkout-btn whatsapp-btn" onclick="orderViaWhatsApp()"><i class="fab fa-whatsapp"></i> Order on WhatsApp</button>
+            <button class="checkout-btn copy-order-btn" onclick="copyFullOrder()"><i class="far fa-copy"></i> Copy Full Order</button>
         </div>
     </div>
 
-    <!-- Link your external files here -->
+    <!-- Link to your products.js file -->
     <script src="products.js"></script>
-    <script src="app.js"></script>
+
+    <script>
+        // --- STATE ---
+        let cart = [];
+        let selectedDelivery = 'inside';
+
+        // --- DOM ELEMENTS ---
+        const grid = document.getElementById('productGrid');
+        const searchInput = document.getElementById('searchInput');
+        const cartDrawer = document.getElementById('cartDrawer');
+        const cartOverlay = document.getElementById('cartOverlay');
+        const cartItemsList = document.getElementById('cartItemsList');
+        const checkoutForm = document.getElementById('checkoutForm');
+        const cartFooter = document.getElementById('cartFooter');
+        const cartCountEl = document.getElementById('cartCount');
+        const drawerItemCountEl = document.getElementById('drawerItemCount');
+
+        // --- RENDER PRODUCTS ---
+        function renderProducts(productList) {
+            grid.innerHTML = '';
+            if (productList.length === 0) {
+                grid.innerHTML = '<p style="text-align:center; width:100%; color:#888;">No perfumes found.</p>';
+                return;
+            }
+
+            productList.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+
+                let variantHTML = '';
+                product.sizes.forEach((variant, index) => {
+                    const isSelected = index === 0 ? 'selected' : '';
+                    variantHTML += `<button class="variant-btn ${isSelected}" data-size="${variant.size}" data-price="${variant.price}">${variant.size} <br> <span>${variant.price} ${storeConfig.currency}</span></button>`;
+                });
+
+                card.innerHTML = `
+                    <div class="image-container">
+                        <img src="${product.image}" alt="${product.name}" class="product-image" onerror="this.style.display='none';">
+                    </div>
+                    <div class="card-content">
+                        <div class="brand-name">${product.brand}</div>
+                        <div class="product-title">${product.name}</div>
+                        <div class="variants">${variantHTML}</div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                `;
+
+                // Handle variant selection
+                const variantBtns = card.querySelectorAll('.variant-btn');
+                variantBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        variantBtns.forEach(b => b.classList.remove('selected'));
+                        btn.classList.add('selected');
+                    });
+                });
+
+                // Handle add to cart
+                const cartBtn = card.querySelector('.add-to-cart');
+                cartBtn.addEventListener('click', () => {
+                    const selectedBtn = card.querySelector('.variant-btn.selected');
+                    const size = selectedBtn.getAttribute('data-size');
+                    const price = parseInt(selectedBtn.getAttribute('data-price'));
+                    
+                    const existingItem = cart.find(item => item.id === product.id && item.size === size);
+                    if (existingItem) {
+                        existingItem.qty += 1;
+                    } else {
+                        cart.push({
+                            id: product.id,
+                            name: product.name,
+                            brand: product.brand,
+                            size: size,
+                            price: price,
+                            qty: 1,
+                            allSizes: product.sizes
+                        });
+                    }
+                    updateCartUI();
+                    openCart();
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Search functionality
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const filtered = perfumes.filter(p => p.name.toLowerCase().includes(term) || p.brand.toLowerCase().includes(term));
+            renderProducts(filtered);
+        });
+
+        // --- CART LOGIC ---
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            cartCountEl.innerText = totalItems;
+            drawerItemCountEl.innerText = totalItems;
+
+            if (cart.length === 0) {
+                cartItemsList.innerHTML = '<p style="text-align:center; color:#888; margin-top:20px;">Your cart is empty.</p>';
+                checkoutForm.style.display = 'none';
+                cartFooter.style.display = 'none';
+            } else {
+                checkoutForm.style.display = 'block';
+                cartFooter.style.display = 'flex';
+                cartItemsList.innerHTML = '';
+
+                cart.forEach((item, index) => {
+                    let sizeOptions = '';
+                    item.allSizes.forEach(s => {
+                        sizeOptions += `<option value="${s.size}" ${s.size === item.size ? 'selected' : ''}>${s.size} - ${s.price} ${storeConfig.currency}</option>`;
+                    });
+
+                    const itemHTML = `
+                        <div class="cart-item">
+                            <div class="cart-item-img"><i class="fas fa-spray-can"></i></div>
+                            <div class="cart-item-details">
+                                <div class="cart-item-title">${item.name}</div>
+                                <div class="cart-item-brand">${item.brand}</div>
+                                <select class="cart-item-select" onchange="changeSize(${index}, this.value)">${sizeOptions}</select>
+                                <div class="cart-item-controls">
+                                    <div class="qty-control">
+                                        <button onclick="updateQty(${index}, -1)">-</button>
+                                        <span>${item.qty}</span>
+                                        <button onclick="updateQty(${index}, 1)">+</button>
+                                    </div>
+                                    <div class="cart-item-price">${item.price * item.qty} ${storeConfig.currency}</div>
+                                </div>
+                                <button class="remove-item" onclick="removeItem(${index})">Remove</button>
+                            </div>
+                        </div>
+                    `;
+                    cartItemsList.insertAdjacentHTML('beforeend', itemHTML);
+                });
+            }
+        }
+
+        window.updateQty = function(index, change) {
+            cart[index].qty += change;
+            if (cart[index].qty <= 0) cart.splice(index, 1);
+            updateCartUI();
+        };
+
+        window.removeItem = function(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        };
+
+        window.changeSize = function(index, newSize) {
+            const item = cart[index];
+            const newVariant = item.allSizes.find(s => s.size === newSize);
+            if (newVariant) {
+                item.size = newVariant.size;
+                item.price = newVariant.price;
+            }
+            updateCartUI();
+        };
+
+        // Drawer Controls
+        function openCart() {
+            cartDrawer.classList.add('active');
+            cartOverlay.classList.add('active');
+        }
+        function closeCart() {
+            cartDrawer.classList.remove('active');
+            cartOverlay.classList.remove('active');
+        }
+        document.getElementById('cartIconBtn').addEventListener('click', openCart);
+        document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+        cartOverlay.addEventListener('click', closeCart);
+
+        window.setDelivery = function(type) {
+            selectedDelivery = type;
+            const btns = document.querySelectorAll('.delivery-toggle button');
+            btns.forEach(b => b.classList.remove('active'));
+            if (type === 'inside') btns[0].classList.add('active');
+            else btns[1].classList.add('active');
+        };
+
+        // --- CHECKOUT LOGIC ---
+        function buildOrderString() {
+            const name = document.getElementById('custName').value.trim() || 'N/A';
+            const phone = document.getElementById('custPhone').value.trim() || 'N/A';
+            const address = document.getElementById('custAddress').value.trim() || 'N/A';
+            const delivery = selectedDelivery === 'inside' ? 'Inside Sylhet' : 'Outside Sylhet';
+            
+            let text = `*New Order - ${storeConfig.storeName}*\n\n`;
+            text += `*Name:* ${name}\n*Phone:* ${phone}\n*Address:* ${address}\n*Delivery:* ${delivery}\n\n*Order:*\n`;
+            
+            let total = 0;
+            cart.forEach(item => {
+                text += `- ${item.qty}x ${item.name} (${item.size}) = ${item.price * item.qty} ${storeConfig.currency}\n`;
+                total += item.price * item.qty;
+            });
+            text += `\n*Total: ${total} ${storeConfig.currency}*`;
+            return text;
+        }
+
+        window.orderViaWhatsApp = function() {
+            if (!document.getElementById('custPhone').value) { alert('Please enter your phone number.'); return; }
+            const url = `https://wa.me/${storeConfig.whatsappNumber}?text=${encodeURIComponent(buildOrderString())}`;
+            window.open(url, '_blank');
+        };
+
+        window.orderViaMessenger = function() {
+            if (!document.getElementById('custPhone').value) { alert('Please enter your phone number.'); return; }
+            const text = encodeURIComponent(buildOrderString());
+            window.open(`${storeConfig.messengerLink}?text=${text}`, '_blank');
+        };
+
+        window.copyFullOrder = function() {
+            navigator.clipboard.writeText(buildOrderString()).then(() => {
+                alert('Order details copied!');
+            });
+        };
+
+        // Initialize
+        renderProducts(perfumes);
+        updateCartUI();
+    </script>
 </body>
 </html>
